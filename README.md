@@ -1,53 +1,43 @@
-<h1>Playing Card Interactions with GoLang</h1>
-Project Status:  Completed ✔️
-<br>
-<h2>Languages Used</h2>
-<p align="left">
+# 🃏 Estudos de Go — Baralho de cartas
 
-  
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg" width="80" height="80" alt="GOLANG"/>              
+Projeto de estudo da linguagem **Go**: um baralho que pode ser criado, embaralhado, distribuído em mãos, salvo em arquivo e recarregado, com **testes automatizados**.
 
-          
-</p>
+![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
+![Testes](https://img.shields.io/badge/go%20test-passing-2e9e6b)
 
-### Topics
+## Conceitos praticados
 
-:small_blue_diamond: [Project Description](#project-description)
+- **Tipos personalizados** sobre slices (`type deck []string`) e **métodos com receptor** (`func (d deck) print()`).
+- Funções com **múltiplos retornos**: `deal(d, n)` devolve a mão e o restante do baralho.
+- Conversão entre slice e string com `strings.Join` e `strings.Split`.
+- Leitura e escrita de arquivos com tratamento de erro idiomático (`if err != nil`).
+- Números aleatórios para embaralhar.
+- Testes com o pacote `testing`.
 
-:small_blue_diamond: [Funcionalities](#funcionalities)
+## Fluxo
 
-:small_blue_diamond: [Application Deploy](#application-deploy)
+```mermaid
+flowchart LR
+    N["newDeck()<br/>naipes × valores"] --> S["shuffle()"] --> D["deal(deck, 5)"]
+    D --> H[mão de 5 cartas]
+    D --> R[restante do baralho]
+    N --> W["saveToFile('my_cards')"] --> F[(arquivo my_cards)] --> L["newDeckFromFile()"]
+```
 
+## Como executar
 
+```bash
+cd cards
+go run .
+go test -v
+```
 
-## Project Description 
+## Estrutura
 
-<p align="justify">
-  
-This project was created with the aim of studying GoLang, in which I was able to learn important semantic concepts of this language such as Slice, Functions, Variables, Packages, Tests and so on. <br>
-</p>
-
-## Funcionalities
-
-:heavy_check_mark: Receiving a deck of playing cards
-
-:heavy_check_mark: Suffle a deck 
-
-:heavy_check_mark: Save the deck to a file
-
-:heavy_check_mark: Draw a specific number of cards from the deck
-
-:heavy_check_mark: Print the deck
-
-:heavy_check_mark: Test the entire program
-
-## Application Deploy
-
-Local deployment only, you can download the code and run in vscode
-<br>
-<br>
-
-## Developers
- 
-  
-</span>  
+```
+cards/
+├── main.go         # cria, embaralha, imprime e distribui
+├── deck.go         # tipo deck e suas operações
+├── deck_test.go    # testes de criação e de salvar/carregar
+└── my_cards        # exemplo de baralho salvo em arquivo
+```
