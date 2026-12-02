@@ -1,30 +1,30 @@
-# 🃏 Estudos de Go — Baralho de cartas
+# 🃏 Go studies — Deck of cards
 
-Projeto de estudo da linguagem **Go**: um baralho que pode ser criado, embaralhado, distribuído em mãos, salvo em arquivo e recarregado, com **testes automatizados**.
+A **Go** language study project: a deck of cards that can be created, shuffled, dealt into hands, saved to a file and loaded back, with **automated tests**.
 
 ![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
-![Testes](https://img.shields.io/badge/go%20test-passing-2e9e6b)
+![Tests](https://img.shields.io/badge/go%20test-passing-2e9e6b)
 
-## Conceitos praticados
+## Concepts practiced
 
-- **Tipos personalizados** sobre slices (`type deck []string`) e **métodos com receptor** (`func (d deck) print()`).
-- Funções com **múltiplos retornos**: `deal(d, n)` devolve a mão e o restante do baralho.
-- Conversão entre slice e string com `strings.Join` e `strings.Split`.
-- Leitura e escrita de arquivos com tratamento de erro idiomático (`if err != nil`).
-- Números aleatórios para embaralhar.
-- Testes com o pacote `testing`.
+- **Custom types** over slices (`type deck []string`) and **methods with receivers** (`func (d deck) print()`).
+- Functions with **multiple return values**: `deal(d, n)` returns the hand and the rest of the deck.
+- Converting between slice and string with `strings.Join` and `strings.Split`.
+- Reading and writing files with idiomatic error handling (`if err != nil`).
+- Random numbers for shuffling.
+- Tests with the `testing` package.
 
-## Fluxo
+## Flow
 
 ```mermaid
 flowchart LR
-    N["newDeck()<br/>naipes × valores"] --> S["shuffle()"] --> D["deal(deck, 5)"]
-    D --> H[mão de 5 cartas]
-    D --> R[restante do baralho]
-    N --> W["saveToFile('my_cards')"] --> F[(arquivo my_cards)] --> L["newDeckFromFile()"]
+    N["newDeck()<br/>suits × values"] --> S["shuffle()"] --> D["deal(deck, 5)"]
+    D --> H[hand of 5 cards]
+    D --> R[rest of the deck]
+    N --> W["saveToFile('my_cards')"] --> F[(my_cards file)] --> L["newDeckFromFile()"]
 ```
 
-## Como executar
+## How to run
 
 ```bash
 cd cards
@@ -32,12 +32,12 @@ go run .
 go test -v
 ```
 
-## Estrutura
+## Structure
 
 ```
 cards/
-├── main.go         # cria, embaralha, imprime e distribui
-├── deck.go         # tipo deck e suas operações
-├── deck_test.go    # testes de criação e de salvar/carregar
-└── my_cards        # exemplo de baralho salvo em arquivo
+├── main.go         # creates, shuffles, prints and deals
+├── deck.go         # the deck type and its operations
+├── deck_test.go    # creation and save/load tests
+└── my_cards        # sample deck saved to a file
 ```
